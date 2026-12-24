@@ -200,6 +200,14 @@
     "url": "https://ticket.fany.lol/reception/78512/61836"
   },
   {
+    "title": "野澤と京極と大阪芸人大喜利",
+    "start": "2027-01-14T17:00:00+09:00",
+    "end": "2027-01-14T18:00:00+09:00",
+    "location": "よしもと道頓堀シアター",
+    "allDay": false,
+    "url": "https://ticket.fany.lol/reception/77279/61298"
+  },
+  {
     "title": "Dr.ハインリッヒトークライブ「ディアローグハインリッヒ33」",
     "start": "2027-01-17T14:30:00+09:00",
     "end": "2027-01-17T15:30:00+09:00",
@@ -227,7 +235,7 @@
     "title": "EDGE",
     "start": "2027-03-29T19:00:00+09:00",
     "end": "2027-03-29T20:00:00+09:00",
-    "location": "COOL JAPAN PARK OSAKA TTホール",
+    "location": "なんばグランド花月",
     "allDay": false,
     "url": "https://ticket.fany.lol/reception/79802/63325"
   }
