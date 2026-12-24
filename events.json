@@ -222,5 +222,13 @@
     "location": "大須演芸場",
     "allDay": false,
     "url": "https://ticket.fany.lol/reception/76461/60738"
+  },
+  {
+    "title": "EDGE",
+    "start": "2027-03-29T19:00:00+09:00",
+    "end": "2027-03-29T20:00:00+09:00",
+    "location": "COOL JAPAN PARK OSAKA TTホール",
+    "allDay": false,
+    "url": "https://ticket.fany.lol/reception/79802/63325"
   }
 ]
