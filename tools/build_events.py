@@ -14,7 +14,10 @@ Output defaults to ./events.json (override with argv[2] or OUTPUT env var).
 
 Output: a JSON array, sorted by start, of
     {"title", "start", "end", "location", "allDay"}
-with timed values as ISO 8601 in Asia/Tokyo (+09:00). When an event's
+with timed values as ISO 8601 in Asia/Tokyo (+09:00). When the VEVENT
+carries a CREATED timestamp (when the event was added to the calendar),
+it is emitted as "created" (ISO 8601, +09:00); DTSTAMP is the fallback.
+newshows.html uses it to list the most recently added shows. When an event's
 description contains a FANY ticket URL (https://ticket.fany.lol/...),
 the first such URL is added as "url". Otherwise, when the description
 contains a YouTube URL (https://www.youtube.com/...), the first such
@@ -115,6 +118,13 @@ def main(argv):
             "location": str(component.get("LOCATION", "")).strip(),
             "allDay": all_day,
         }
+
+        # When the event was added to the calendar (for the NEW SHOWS
+        # panel): CREATED is the add time; DTSTAMP is the fallback.
+        raw_created = component.get("CREATED") or component.get("DTSTAMP")
+        if raw_created is not None:
+            created, _ = to_tokyo(raw_created.dt)
+            event["created"] = created.isoformat()
 
         # Link target for the SCHEDULE list: the first FANY ticket URL
         # in the description; if there is none, the first YouTube URL.
