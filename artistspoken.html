@@ -62,21 +62,6 @@
     border-color:transparent transparent transparent var(--base);
   }
 
-  /* Previous episodes, quiet rows. */
-  .prev-label{
-    font-size:11px;letter-spacing:.24em;color:var(--muted);
-    margin:22px 0 4px;
-  }
-  .prev{
-    display:block;padding:12px 0;
-    border-top:1px solid var(--line);
-    color:inherit;text-decoration:none;
-  }
-  .prev:last-of-type{border-bottom:1px solid var(--line)}
-  .prev .ep-date{font-size:12px;margin:0 0 3px}
-  .prev .ep-title{font-size:14px;font-weight:500;margin:0}
-  a.prev:hover .ep-title,a.prev:focus .ep-title{color:var(--accent)}
-
   .store{
     margin:24px 0 0;font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.04em;
   }
@@ -109,7 +94,6 @@
   "use strict";
   var TZ = "Asia/Tokyo";
   var WEEKDAYS_JP = ["日","月","火","水","木","金","土"];
-  var MAX_PREV = 3;
 
   function tokyoParts(d){
     var parts = new Intl.DateTimeFormat("en-CA",{
@@ -159,17 +143,6 @@
     }
     html += '</div>';
 
-    var prev = eps.slice(1, 1 + MAX_PREV);
-    if(prev.length){
-      html += '<p class="prev-label">これまでの回</p>';
-      prev.forEach(function(e){
-        var inner = '<div class="ep-date">' + esc(formatDate(e.date)) + '</div>' +
-          '<p class="ep-title">' + esc(e.title) + '</p>';
-        html += e.url
-          ? '<a class="prev" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + inner + '</a>'
-          : '<div class="prev">' + inner + '</div>';
-      });
-    }
     document.getElementById("content").innerHTML = html;
   }
 
